@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0e0c1a" />
+  <title>FitLife</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone" id="app">
+
+  <div class="sb">
+    <span id="sb-time">--:--</span>
+    <span style="color:var(--p2);font-weight:600;">FitLife</span>
+    <span>●●●</span>
+  </div>
+
+  <div class="hdr">
+    <div>
+      <div class="app-name">FitLife</div>
+      <div class="app-sub" id="hdr-date">načítám...</div>
+    </div>
+    <div class="avatar">🌿</div>
+  </div>
+
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-lbl">Přijaté kalorie dnes</div>
+      <div class="hero-num" id="h-kcal">0</div>
+      <div style="font-size:11px;color:var(--t2);margin-top:4px;">
+        z <span id="h-goal">2200</span> kcal · zbývá
+        <span id="h-rem" style="color:var(--p2);">2200</span>
+      </div>
+      <div class="bar-wrap"><div class="bar" id="h-bar" style="width:0%"></div></div>
+      <div class="macro-row">
+        <div class="macro"><div class="macro-val" id="h-prot">0g</div><div class="macro-lbl">Bílkoviny</div></div>
+        <div class="macro"><div class="macro-val" id="h-carb">0g</div><div class="macro-lbl">Sacharidy</div></div>
+        <div class="macro"><div class="macro-val" id="h-fat">0g</div><div class="macro-lbl">Tuky</div></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="tile">
+        <div class="tile-lbl">Hmotnost</div>
+        <div class="tile-val" id="h-weight">–</div>
+        <div class="tile-sub">kg</div>
+      </div>
+      <div class="tile">
+        <div class="tile-lbl">Tréninky (týden)</div>
+        <div class="tile-val" id="h-workouts">0</div>
+        <div class="tile-sub">splněno</div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--t2);">Dnešní trénink</div>
+      <div style="font-size:13px;font-weight:600;margin-top:4px;" id="h-tw-name">–</div>
+      <button class="btn" style="margin-top:12px;" onclick="switchTab('workout')">Otevřít trénink →</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-diary">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:13px;font-weight:600;">Kalorický deník</div>
+        <button class="btn sm" onclick="openAddFood()">+ Jídlo</button>
+      </div>
+      <div style="font-size:11px;color:var(--t2);margin-top:8px;" id="d-summary">0 z 2200 kcal</div>
+      <div class="bar-wrap"><div class="bar" id="d-bar" style="width:0%"></div></div>
+    </div>
+
+    <div class="sec">Snídaně</div>
+    <div class="card"><div id="d-breakfast"><div class="empty">Zatím prázdné</div></div></div>
+
+    <div class="sec">Oběd</div>
+    <div class="card"><div id="d-lunch"><div class="empty">Zatím prázdné</div></div></div>
+
+    <div class="sec">Večeře</div>
+    <div class="card"><div id="d-dinner"><div class="empty">Zatím prázdné</div></div></div>
+
+    <div class="sec">Svačina</div>
+    <div class="card"><div id="d-snack"><div class="empty">Zatím prázdné</div></div></div>
+
+    <div style="margin-top:6px;">
+      <button class="btn danger" onclick="clearDiary()">Vymazat celý deník</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-food">
+    <div class="srch">
+      <span style="font-size:13px;color:var(--t3);">⌕</span>
+      <input type="text" placeholder="Hledat potravinu..." id="food-q" oninput="renderFoodDB()">
+    </div>
+    <div class="tag-row" id="food-cats"></div>
+    <div id="food-db-list"></div>
+  </div>
+
+  <div class="screen" id="screen-workout">
+    <div class="sec">Týdenní plán</div>
+    <div id="week-plan"></div>
+    <div class="sec" style="margin-top:18px;">Databáze cviků</div>
+    <div class="tag-row" id="muscle-tags"></div>
+    <div class="card"><div id="exercise-list"></div></div>
+  </div>
+
+  <div class="screen" id="screen-stats">
+    <div class="row2" style="margin-top:4px;">
+      <div class="tile"><div class="tile-lbl">Průměr kcal/den</div><div class="tile-val" id="st-avg">–</div></div>
+      <div class="tile"><div class="tile-lbl">Záznamy dnes</div><div class="tile-val" id="st-entries">0</div></div>
+      <div class="tile"><div class="tile-lbl">Tréninky (týden)</div><div class="tile-val" id="st-workouts">0</div></div>
+      <div class="tile"><div class="tile-lbl">Aktuální váha</div><div class="tile-val" id="st-weight">–</div><div class="tile-sub">kg</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:4px;">Kalorie – posledních 7 dní</div>
+      <div class="chart-wrap" id="kcal-chart"></div>
+      <div style="display:flex;gap:4px;margin-top:4px;" id="kcal-chart-lbl"></div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:4px;">Vývoj hmotnosti</div>
+      <div class="chart-wrap" id="weight-chart"></div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;color:var(--t2);margin-bottom:10px;">Zapsat hmotnost</div>
+      <div class="inp-row">
+        <input type="number" step="0.1" min="30" max="300" class="inp" id="w-inp"
+               placeholder="78.5" style="margin:0;flex:1;">
+        <span style="font-size:12px;color:var(--t2);">kg</span>
+        <button class="btn sm" onclick="logWeight()">Uložit</button>
+      </div>
+    </div>
+    <div style="margin-top:6px;">
+      <button class="btn danger" onclick="clearAll()">Resetovat veškerá data</button>
+    </div>
+  </div>
+
+  <div class="modal-wrap hidden" id="modal-food" onclick="closeModal('modal-food')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="handle"></div>
+      <div class="modal-title">Přidat jídlo</div>
+
+      <select class="inp" id="m-meal">
+        <option value="breakfast">Snídaně</option>
+        <option value="lunch">Oběd</option>
+        <option value="dinner">Večeře</option>
+        <option value="snack">Svačina</option>
+      </select>
+
+      <div class="srch" style="margin-bottom:8px;">
+        <span style="font-size:13px;color:var(--t3);">⌕</span>
+        <input type="text" placeholder="Hledat v databázi..." id="m-q" oninput="renderModalList()">
+      </div>
+      <div id="m-list"></div>
+
+      <div style="height:1px;background:var(--bd);margin:12px 0;"></div>
+      <div style="font-size:12px;font-weight:600;margin-bottom:10px;">Nebo přidat vlastní</div>
+
+      <input type="text" class="inp" id="m-custom-name" placeholder="Název jídla">
+      <div class="inp-row" style="margin-bottom:8px;">
+        <input type="number" class="inp" id="m-custom-kcal" placeholder="kcal" style="margin:0;flex:1;">
+        <input type="number" class="inp" id="m-custom-prot" placeholder="B (g)" style="margin:0;flex:1;">
+        <input type="number" class="inp" id="m-custom-carb" placeholder="S (g)" style="margin:0;flex:1;">
+        <input type="number" class="inp" id="m-custom-fat"  placeholder="T (g)" style="margin:0;flex:1;">
+      </div>
+      <input type="number" class="inp" id="m-custom-g" placeholder="Množství (g) – výchozí 100">
+
+      <button class="btn" onclick="addCustomFood()">Přidat vlastní jídlo</button>
+      <button class="btn ghost" style="margin-top:8px;" onclick="closeModal('modal-food')">Zavřít</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <nav class="nav">
+    <button class="ni active" id="nav-home"    onclick="switchTab('home')">
+      <span class="ni-ic">⬡</span><span>Přehled</span>
+    </button>
+    <button class="ni" id="nav-diary"   onclick="switchTab('diary')">
+      <span class="ni-ic">◫</span><span>Deník</span>
+    </button>
+    <button class="ni" id="nav-food"    onclick="switchTab('food')">
+      <span class="ni-ic">◈</span><span>Potraviny</span>
+    </button>
+    <button class="ni" id="nav-workout" onclick="switchTab('workout')">
+      <span class="ni-ic">◎</span><span>Trénink</span>
+    </button>
+    <button class="ni" id="nav-stats"   onclick="switchTab('stats')">
+      <span class="ni-ic">◻</span><span>Statistiky</span>
+    </button>
+  </nav>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
